@@ -2,11 +2,8 @@ import streamlit as st
 
 st.title("💪 BMI Calculator")
 st.write("Find out your Body Mass Index in seconds.")
-# Go into the session1 folder (from the main repo folder)
-cd session1
 
-# Start the app. It opens in the browser at http://localhost:8501 (Ctrl+C to stop)
-streamlit run bmi.py
+
 name = st.text_input("Your name")
 col1, col2 = st.columns(2)
 height_cm = col1.number_input("Height (cm)", min_value=100, max_value=250, value=170)
@@ -29,19 +26,17 @@ if st.button("Calculate my BMI"):
         category, tip = "Obese", "Talk to a doctor about a healthy plan."
         st.error(f"{name}, your BMI is {bmi:.1f}: {category}")
 
-   m1, m2 = st.columns(2)
-    m1.metric("BMI", f"{bmi:.1f}")
-    m2.metric("Category", category)
-    st.info(f"💡 Tip: {tip}")
+   
+        m1, m2 = st.columns(2)
+        m1.metric("BMI", f"{bmi:.1f}")
+        m2.metric("Category", category)
+        st.info(f"💡 Tip: {tip}")
 if "count" not in st.session_state:
     st.session_state.count = 0
 if st.button("Add 1"):
     st.session_state.count += 1
 st.write("Count:", st.session_state.count)
 # Add, save and upload your session code
-git add -A
-git commit -m "Session 1: BMI calculator"
-git push
 
 
 
